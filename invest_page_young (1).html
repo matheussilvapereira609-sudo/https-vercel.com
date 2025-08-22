@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valon Invest - Página de Vendas com Pagamento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SDK do Mercado Pago -->
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Hero -->
+  <section class="pt-28 pb-20 text-center bg-gradient-to-r from-blue-700 to-blue-500 text-white">
+    <h1 class="text-5xl font-extrabold mb-6">Transforme R$10 em sua Primeira Conquista Financeira 🚀</h1>
+    <p class="text-lg max-w-2xl mx-auto mb-6">A Valon Invest ajuda jovens iniciantes a investir com segurança e resultados reais.</p>
+    <button id="checkout-btn" class="bg-yellow-400 text-blue-800 px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-yellow-300">Comprar Agora</button>
+    <p class="mt-4 text-sm italic">⚡ Oferta válida para os 500 primeiros cadastrados este mês</p>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="max-w-6xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-8 text-center">
+    <div class="bg-white shadow-md rounded-2xl p-6 hover:scale-105 transition">
+      <h3 class="text-xl font-bold mb-2 text-blue-600">Aprenda do Zero</h3>
+      <p>Conteúdo simples e prático para você investir mesmo sem experiência.</p>
+    </div>
+    <div class="bg-white shadow-md rounded-2xl p-6 hover:scale-105 transition">
+      <h3 class="text-xl font-bold mb-2 text-blue-600">Invista a partir de R$10</h3>
+      <p>Com pouco dinheiro, você já pode ver resultados reais.</p>
+    </div>
+    <div class="bg-white shadow-md rounded-2xl p-6 hover:scale-105 transition">
+      <h3 class="text-xl font-bold mb-2 text-blue-600">100% Seguro</h3>
+      <p>Plataforma confiável, com suporte sempre disponível para você.</p>
+    </div>
+  </section>
+
+  <!-- Prova Social -->
+  <section class="py-20 px-6 text-center bg-gray-100">
+    <h2 class="text-3xl font-bold text-blue-600 mb-10">Mais de 20.000 jovens já estão investindo</h2>
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="bg-white shadow p-6 rounded-xl">
+        <h4 class="font-bold text-xl text-blue-600">+20.000</h4>
+        <p>jovens investidores</p>
+      </div>
+      <div class="bg-white shadow p-6 rounded-xl">
+        <h4 class="font-bold text-xl text-blue-600">98%</h4>
+        <p>satisfação dos clientes</p>
+      </div>
+      <div class="bg-white shadow p-6 rounded-xl">
+        <h4 class="font-bold text-xl text-blue-600">Top 5</h4>
+        <p>startup de investimentos no Brasil</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gráfico de Crescimento -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6 text-blue-600">Veja como seu dinheiro pode crescer</h2>
+      <p class="mb-8">Simulação: R$100 investidos com rendimento médio de 8% ao ano.</p>
+      <canvas id="investmentChart" class="w-full h-64"></canvas>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="bg-gray-100 py-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-10 text-blue-600">Histórias reais de sucesso</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+          <p class="italic">“Com apenas R$20 comecei a investir. Hoje, tenho mais de R$2.000 guardados e rendendo!”</p>
+          <h4 class="mt-4 font-bold">Ana, 19 anos</h4>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+          <p class="italic">“A Valon Invest me mostrou que qualquer jovem pode investir. Já indico para meus amigos.”</p>
+          <h4 class="mt-4 font-bold">Lucas, 21 anos</h4>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+          <p class="italic">“Antes eu gastava tudo, agora vejo meu dinheiro crescer todo mês. Mudou minha vida.”</p>
+          <h4 class="mt-4 font-bold">Mariana, 18 anos</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-blue-700 text-white py-6 text-center">
+    <p>&copy; 2025 Valon Invest. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Script do gráfico -->
+  <script>
+    const ctx = document.getElementById('investmentChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Início', '3 meses', '6 meses', '9 meses', '12 meses'],
+        datasets: [{
+          label: 'Crescimento do investimento (R$)',
+          data: [100, 102, 105, 108, 112],
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: false } } }
+    });
+  </script>
+
+  <!-- Script Mercado Pago -->
+  <script>
+    const mp = new MercadoPago('SEU_PUBLIC_KEY_AQUI', {
+      locale: 'pt-BR'
+    });
+
+    const checkoutButton = document.getElementById('checkout-btn');
+    checkoutButton.addEventListener('click', function() {
+      mp.checkout({
+        preference: {
+          id: 'SEU_PREFERENCE_ID_AQUI'
+        },
+        render: {
+          container: '#checkout-btn', // o botão será substituído
+          label: 'Comprar Agora'
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
